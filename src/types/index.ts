@@ -71,6 +71,6 @@ export interface ToolSubmission {
 export interface ToolCategory {
   name: string;
   description: string;
-  icon: string;
+  icon: React.ComponentType<{ className?: string }>;
   count: number;
 }
