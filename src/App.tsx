@@ -67,7 +67,41 @@ function App() {
       setTools(data);
     } catch (error) {
       console.error('Error fetching tools:', error);
-      toast.error('Failed to load tools');
+      // Fallback to mock data if Supabase fails
+      const mockTools: AITool[] = [
+        {
+          id: '1',
+          name: 'ChatGPT',
+          description: 'Advanced conversational AI assistant',
+          category: 'Chatbots',
+          url: 'https://chat.openai.com',
+          image: '',
+          pricing: 'Freemium',
+          rating: 4.8,
+          dailyUsers: '10M+',
+          modelType: 'GPT-4',
+          easeOfUse: 5,
+          userExperience: 5,
+          featured: true
+        },
+        {
+          id: '2',
+          name: 'Midjourney',
+          description: 'AI-powered image generation tool',
+          category: 'Image Generation',
+          url: 'https://midjourney.com',
+          image: '',
+          pricing: 'Paid',
+          rating: 4.6,
+          dailyUsers: '2M+',
+          modelType: 'Diffusion',
+          easeOfUse: 4,
+          userExperience: 4,
+          featured: true
+        }
+      ];
+      setTools(mockTools);
+      toast.success('Showing demo data - configure Supabase for full functionality');
     } finally {
       setIsLoading(false);
     }
@@ -413,46 +447,289 @@ function App() {
                       animate={{ opacity: 1 }}
                       transition={{ duration: 0.5 }}
                     >
-                      {isLoading ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                          {[...Array(8)].map((_, index) => (
-                            <div key={index} className="bg-white dark:bg-gray-800 rounded-lg p-6 animate-pulse">
-                              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-4"></div>
-                              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-2"></div>
-                              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-full"></div>
-                            </div>
-                          ))}
+                      {/* Features Section */}
+                      <section className="mb-20">
+                        <div className="text-center mb-16">
+                          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Powerful Features</h2>
+                          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                            Everything you need to discover, compare, and master AI tools
+                          </p>
                         </div>
-                      ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                          {paginatedTools.map((tool, index) => (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                          {[
+                            { icon: Search, title: 'Smart Finder', desc: 'Find the perfect AI tool with our intelligent search and filtering system' },
+                            { icon: Filter, title: 'Easy Comparison', desc: 'Compare multiple tools side-by-side with detailed feature breakdowns' },
+                            { icon: Users, title: 'Community Reviews', desc: 'Read authentic user reviews and ratings from real AI practitioners' },
+                            { icon: Zap, title: 'Quick Favorites', desc: 'Save and organize your favorite tools for easy access later' }
+                          ].map((feature, index) => {
+                            const Icon = feature.icon;
+                            return (
+                              <motion.div
+                                key={feature.title}
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: index * 0.1, duration: 0.5 }}
+                                className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow text-center"
+                              >
+                                <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full mb-4">
+                                  <Icon className="h-8 w-8 text-blue-600 dark:text-blue-400" />
+                                </div>
+                                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{feature.title}</h3>
+                                <p className="text-gray-600 dark:text-gray-400">{feature.desc}</p>
+                              </motion.div>
+                            );
+                          })}
+                        </div>
+                      </section>
+
+                      {/* What is Toolva Section */}
+                      <section className="mb-20 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-900 rounded-2xl p-8 md:p-12">
+                        <div className="max-w-4xl mx-auto">
+                          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                             <motion.div
-                              key={tool.id}
+                              initial={{ opacity: 0, x: -20 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ duration: 0.5 }}
+                            >
+                              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">What is Toolva?</h2>
+                              <p className="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                                Toolva is the ultimate AI tools directory designed for developers, designers, and AI enthusiasts. 
+                                We help you discover, compare, and master the best AI tools available today.
+                              </p>
+                              <ul className="space-y-3">
+                                {[
+                                  'Comprehensive database of 1000+ AI tools',
+                                  'Detailed comparisons and unbiased reviews',
+                                  'Community-driven recommendations',
+                                  'Regular updates on emerging AI technologies'
+                                ].map((item, index) => (
+                                  <li key={index} className="flex items-start">
+                                    <div className="flex-shrink-0 mt-1">
+                                      <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
+                                        <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                        </svg>
+                                      </div>
+                                    </div>
+                                    <span className="ml-3 text-gray-700 dark:text-gray-300">{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </motion.div>
+                            <motion.div
+                              initial={{ opacity: 0, x: 20 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ duration: 0.5, delay: 0.2 }}
+                              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg"
+                            >
+                              <div className="text-center">
+                                <div className="text-5xl font-bold text-blue-600 dark:text-blue-400 mb-2">{tools.length}+</div>
+                                <div className="text-gray-600 dark:text-gray-400">AI Tools Catalogued</div>
+                              </div>
+                              <div className="mt-6 space-y-4">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600 dark:text-gray-400">Categories</span>
+                                  <span className="font-semibold text-gray-900 dark:text-white">{categories.length - 1}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600 dark:text-gray-400">Verified Tools</span>
+                                  <span className="font-semibold text-gray-900 dark:text-white">
+                                    {tools.filter(t => t.featured).length}
+                                  </span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600 dark:text-gray-400">Avg. Rating</span>
+                                  <span className="font-semibold text-gray-900 dark:text-white">
+                                    {(tools.reduce((acc, tool) => acc + tool.rating, 0) / tools.length).toFixed(1)}
+                                  </span>
+                                </div>
+                              </div>
+                            </motion.div>
+                          </div>
+                        </div>
+                      </section>
+
+                      {/* Top-Rated Tools Section */}
+                      <section className="mb-20">
+                        <div className="flex items-center justify-between mb-12">
+                          <div>
+                            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Top-Rated AI Tools</h2>
+                            <p className="text-gray-600 dark:text-gray-400 mt-2">Highest rated tools by our community</p>
+                          </div>
+                          <button 
+                            onClick={() => setSelectedCategory('All')}
+                            className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
+                          >
+                            View All Tools →
+                          </button>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                          {tools
+                            .sort((a, b) => b.rating - a.rating)
+                            .slice(0, 6)
+                            .map((tool, index) => (
+                              <motion.div
+                                key={`top-rated-${tool.id}`}
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: index * 0.1, duration: 0.5 }}
+                                className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg transition-shadow"
+                              >
+                                <div className="p-6">
+                                  <div className="flex items-start justify-between mb-4">
+                                    <div>
+                                      <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">{tool.name}</h3>
+                                      <span className="inline-block px-2 py-1 text-xs font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 rounded-full">
+                                        {tool.category}
+                                      </span>
+                                    </div>
+                                    <div className="flex items-center bg-yellow-100 dark:bg-yellow-900/30 px-2 py-1 rounded-full">
+                                      <svg className="w-4 h-4 text-yellow-500 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <span className="text-sm font-semibold text-yellow-800 dark:text-yellow-200">
+                                        {tool.rating}
+                                      </span>
+                                    </div>
+                                  </div>
+                                  <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">{tool.description}</p>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-gray-500 dark:text-gray-400">{tool.dailyUsers} users</span>
+                                    <button 
+                                      onClick={() => window.open(tool.url, '_blank')}
+                                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
+                                    >
+                                      Visit Tool
+                                    </button>
+                                  </div>
+                                </div>
+                              </motion.div>
+                            ))}
+                        </div>
+                      </section>
+
+                      {/* How Toolva Works Section */}
+                      <section className="mb-20">
+                        <div className="text-center mb-16">
+                          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">How Toolva Works</h2>
+                          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                            Discover the perfect AI tools in just a few simple steps
+                          </p>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+                          {[
+                            { step: '1', title: 'Search & Browse', desc: 'Use our smart search or browse by category to find relevant AI tools' },
+                            { step: '2', title: 'Compare Features', desc: 'View detailed comparisons and read community reviews to evaluate options' },
+                            { step: '3', title: 'Save Favorites', desc: 'Bookmark your preferred tools and organize them into collections' },
+                            { step: '4', title: 'Stay Updated', desc: 'Get notified about new tools and updates in your areas of interest' }
+                          ].map((step, index) => (
+                            <motion.div
+                              key={step.step}
                               initial={{ opacity: 0, y: 20 }}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: index * 0.1, duration: 0.5 }}
-                              className="h-full"
+                              className="text-center relative"
                             >
-                              <Suspense fallback={<LoadingSpinner />}>
-                                <ToolCard
-                                  tool={tool}
-                                  onFavorite={() => handleFavorite(tool.id)}
-                                  isFavorited={favorites.includes(tool.id)}
-                                />
-                              </Suspense>
+                              <div className="relative mb-6">
+                                <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto">
+                                  {step.step}
+                                </div>
+                                {index < 3 && (
+                                  <div className="hidden md:block absolute top-8 left-full w-full h-0.5 bg-gray-200 dark:bg-gray-700 transform -translate-y-1/2"></div>
+                                )}
+                              </div>
+                              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">{step.title}</h3>
+                              <p className="text-gray-600 dark:text-gray-400">{step.desc}</p>
                             </motion.div>
                           ))}
                         </div>
-                      )}
-                      {totalPages > 1 && (
-                        <div className="mt-8">
-                          <Pagination
-                            currentPage={currentPage}
-                            totalPages={totalPages}
-                            onPageChange={setCurrentPage}
-                          />
+                      </section>
+
+                      {/* Community Picks Section */}
+                      <section className="mb-20">
+                        <div className="flex items-center justify-between mb-12">
+                          <div>
+                            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Editor's Choice</h2>
+                            <p className="text-gray-600 dark:text-gray-400 mt-2">Curated picks from our AI experts</p>
+                          </div>
                         </div>
-                      )}
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                          {tools
+                            .filter(tool => tool.featured)
+                            .slice(0, 4)
+                            .map((tool, index) => (
+                              <motion.div
+                                key={`editor-${tool.id}`}
+                                initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: index * 0.1, duration: 0.5 }}
+                                className="bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-6 hover:shadow-lg transition-shadow"
+                              >
+                                <div className="flex items-start">
+                                  <div className="flex-shrink-0 mr-4">
+                                    <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center text-white font-bold">
+                                      {tool.name.charAt(0)}
+                                    </div>
+                                  </div>
+                                  <div className="flex-1">
+                                    <div className="flex items-center justify-between mb-2">
+                                      <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{tool.name}</h3>
+                                      <span className="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 text-xs font-medium rounded-full">
+                                        Editor's Pick
+                                      </span>
+                                    </div>
+                                    <p className="text-gray-600 dark:text-gray-400 mb-4">{tool.description}</p>
+                                    <div className="flex items-center justify-between">
+                                      <div className="flex items-center">
+                                        <div className="flex text-yellow-400">
+                                          {[...Array(5)].map((_, i) => (
+                                            <svg key={i} className={`w-4 h-4 ${i < Math.floor(tool.rating) ? 'text-yellow-400' : 'text-gray-300'}`} fill="currentColor" viewBox="0 0 20 20">
+                                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                            </svg>
+                                          ))}
+                                        </div>
+                                        <span className="ml-2 text-sm text-gray-600 dark:text-gray-400">{tool.rating} rating</span>
+                                      </div>
+                                      <button 
+                                        onClick={() => window.open(tool.url, '_blank')}
+                                        className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors text-sm font-medium"
+                                      >
+                                        Explore
+                                      </button>
+                                    </div>
+                                  </div>
+                                </div>
+                              </motion.div>
+                            ))}
+                        </div>
+                      </section>
+
+                      {/* Newsletter Section */}
+                      <section className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 md:p-12 text-white mb-16">
+                        <div className="max-w-4xl mx-auto text-center">
+                          <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5 }}
+                          >
+                            <h2 className="text-3xl md:text-4xl font-bold mb-4">Stay Ahead of AI Trends</h2>
+                            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                              Join thousands of AI enthusiasts getting weekly updates on new tools, industry insights, and expert recommendations.
+                            </p>
+                            <div className="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+                              <input
+                                type="email"
+                                placeholder="Enter your email address"
+                                className="flex-1 px-6 py-4 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-white placeholder-gray-500"
+                              />
+                              <button className="px-8 py-4 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-100 transition-colors whitespace-nowrap">
+                                Subscribe Now
+                              </button>
+                            </div>
+                            <p className="text-blue-200 text-sm mt-4">No spam, unsubscribe anytime. Join 10,000+ subscribers.</p>
+                          </motion.div>
+                        </div>
+                      </section>
                     </motion.div>
                   )}
                   {view === 'finder' && (
@@ -511,11 +788,7 @@ function App() {
         </div>
 
         {showAuthModal && (
-          <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)}>
-            <div className="space-y-4">
-              <GitHubSignIn />
-            </div>
-          </AuthModal>
+          <AuthModal onClose={() => setShowAuthModal(false)} />
         )}
 
         {/* Mobile Navigation */}
