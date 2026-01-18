@@ -19,6 +19,7 @@ import ReactGA from 'react-ga4';
 import { GitHubSignIn } from './components/GitHubSignIn';
 import { AuthCallback } from './pages/AuthCallback';
 import { AITool } from './types';
+import { aiTools } from './data/aiTools';
 
 // Lazy load components
 const ToolCard = lazy(() => import('./components/ToolCard'));
@@ -66,8 +67,11 @@ function App() {
       if (error) throw error;
       setTools(data);
     } catch (error) {
-      console.error('Error fetching tools:', error);
-      toast.error('Failed to load tools');
+      console.error('Error fetching tools from Supabase:', error);
+      console.log('Falling back to local data');
+      // Fallback to local data
+      setTools(aiTools);
+      toast.error('Using local data - Supabase connection failed');
     } finally {
       setIsLoading(false);
     }
